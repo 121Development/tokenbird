@@ -1,0 +1,387 @@
+# Rules for English. Every change the service makes is a deletion or one of
+# the fixed replacements below; nothing is paraphrased.
+#
+# Matching is case-insensitive, on whole words, longest match first. Verb
+# phrases list each inflection explicitly; there is no runtime conjugation.
+# Loading fails if a single-word delete is a protected word, or if a
+# replacement output matches another rule.
+#
+# Left out on purpose, because a word list cannot tell their uses apart:
+# "kind of", "sort of" ("what kind of car"), "you know" ("you know the
+# answer"), "honestly" ("answered honestly"), "simply" ("put simply"),
+# "clearly" ("speak clearly"), "virtually" / "practically" (mean "almost").
+
+language: en
+
+# Words that no single-word deletion may remove.
+protect:
+  negations: [not, no, never, none, nor, neither, without, "n't"]
+  quantifiers: [all, most, many, few, some, several, every, each, any, both, half]
+  comparatives: [more, less, fewer, least, than]
+  modals: [must, may, might, should, could, would, can, cannot, shall, will]
+  connectors: [and, or, but, because, if, unless, although, though, therefore, however, so, since, while, whereas, yet]
+  prepositions: [to, from, by, with, before, after, until, between, against, per]
+  pronouns: [i, me, my, mine, we, us, our, ours, you, your, yours, he, him, his, she, her, hers, it, its, they, them, their, theirs]
+
+delete:
+  # Fillers
+  - basically
+  - actually
+  - literally
+  - essentially
+  - obviously
+  - { word: just, pos: ADV }
+  # Filler phrases
+  - in fact
+  - of course
+  - as a matter of fact
+  - needless to say
+  - it goes without saying that
+  - for all intents and purposes
+  - at the end of the day
+  - all things considered
+  - to be honest
+  - to tell the truth
+  - if you will
+  - so to speak
+  # Announcements that something is important or was said before
+  - it is important to note that
+  - it is important to remember that
+  - it should be noted that
+  - it should be pointed out that
+  - it is worth noting that
+  - it is worth mentioning that
+  - it is interesting to note that
+  - it must be noted that
+  - please note that
+  - as mentioned above
+  - as mentioned earlier
+  - as mentioned previously
+  - as previously mentioned
+  - as previously stated
+  - as stated above
+  - as stated earlier
+  - as noted above
+  - as noted earlier
+  - as discussed above
+  - as discussed earlier
+  - as described above
+  # Process padding
+  - in the process of
+
+intensifiers:        # deleted, except directly after a negation
+  - very
+  - really
+  - quite
+  - extremely
+  - totally
+  - absolutely
+  - incredibly
+  - truly
+  - utterly
+
+replace:
+  # Purpose
+  in order to: to
+  in order for: for
+  so as to: to
+  in an effort to: to
+  for the purpose of: for
+  with the aim of: to
+  # Cause
+  due to the fact that: because
+  owing to the fact that: because
+  in view of the fact that: because
+  in light of the fact that: because
+  by virtue of the fact that: because
+  on the grounds that: because
+  for the reason that: because
+  for the simple reason that: because
+  # Concession
+  in spite of the fact that: although
+  despite the fact that: although
+  regardless of the fact that: although
+  notwithstanding the fact that: although
+  # Condition
+  in the event that: if
+  in a situation in which: when
+  under circumstances in which: when
+  in cases in which: when
+  # Time
+  at this point in time: now
+  at this moment in time: now
+  at the present time: now
+  at the present moment: now
+  at that point in time: then
+  in this day and age: today
+  in the near future: soon
+  in the not too distant future: soon
+  in the not-too-distant future: soon
+  prior to: before
+  subsequent to: after
+  in advance of: before
+  until such time as: until
+  at the time when: when
+  during the course of: during
+  in the course of: during
+  at all times: always
+  on a daily basis: daily
+  on a weekly basis: weekly
+  on a monthly basis: monthly
+  on a yearly basis: yearly
+  on an annual basis: annually
+  on a regular basis: regularly
+  in a timely manner: promptly
+  on numerous occasions: often
+  in many cases: often
+  in most cases: usually
+  in some cases: sometimes
+  # Topic
+  with regard to: about
+  with respect to: about
+  in regard to: about
+  in regards to: about
+  with reference to: about
+  in relation to: about
+  on the subject of: about
+  concerning the matter of: about
+  # Quantity
+  a large number of: many
+  a great number of: many
+  a significant number of: many
+  a small number of: a few
+  the majority of the: most of the
+  a majority of the: most of the
+  the majority of: most
+  a majority of: most
+  a large number of the: many of the
+  in excess of: more than
+  # Place and other relations
+  in the vicinity of: near
+  in close proximity to: near
+  in the absence of: without
+  with the exception of: except
+  # Ability
+  has the ability to: can
+  have the ability to: can
+  has the capacity to: can
+  have the capacity to: can
+  is able to: can
+  are able to: can
+  is in a position to: can
+  are in a position to: can
+  is unable to: cannot
+  are unable to: cannot
+  # Need
+  is in need of: needs
+  are in need of: need
+  # Choice
+  whether or not: whether
+  # Nominalised verbs: each inflection listed
+  make a decision: decide
+  makes a decision: decides
+  made a decision: decided
+  making a decision: deciding
+  come to a decision: decide
+  came to a decision: decided
+  reach a decision: decide
+  reached a decision: decided
+  come to a conclusion: conclude
+  came to a conclusion: concluded
+  reach a conclusion: conclude
+  reached a conclusion: concluded
+  make a recommendation: recommend
+  makes a recommendation: recommends
+  made a recommendation: recommended
+  conduct an analysis of: analyze
+  conducts an analysis of: analyzes
+  conducted an analysis of: analyzed
+  conducting an analysis of: analyzing
+  perform an analysis of: analyze
+  performed an analysis of: analyzed
+  take into consideration: consider
+  takes into consideration: considers
+  took into consideration: considered
+  taken into consideration: considered
+  taking into consideration: considering
+  give consideration to: consider
+  gives consideration to: considers
+  gave consideration to: considered
+  given consideration to: considered
+  provide assistance to: help
+  provides assistance to: helps
+  provided assistance to: helped
+  providing assistance to: helping
+  is indicative of: indicates
+  are indicative of: indicate
+  endeavor to: try to
+  endeavors to: tries to
+  endeavored to: tried to
+  endeavour to: try to
+  endeavours to: tries to
+  endeavoured to: tried to
+  # Wordy single words (verbs listed per inflection)
+  utilize: use
+  utilizes: uses
+  utilized: used
+  utilizing: using
+  utilise: use
+  utilises: uses
+  utilised: used
+  utilising: using
+  utilization: use
+  utilisation: use
+  commence: start
+  commences: starts
+  commenced: started
+  commencing: starting
+  ascertain: find out
+  ascertains: finds out
+  ascertained: found out
+  approximately: about
+  subsequently: later
+  additionally: also
+  consequently: so
+  numerous: many
+  sufficient: enough
+  # Doubled words
+  each and every: every
+  first and foremost: first
+  any and all: all
+  one and the same: the same
+  full and complete: complete
+  # Redundant pairs
+  end result: result
+  end results: results
+  final outcome: outcome
+  advance planning: planning
+  past history: history
+  future plans: plans
+  close proximity: proximity
+  basic fundamentals: fundamentals
+  unexpected surprise: surprise
+  free gift: gift
+  added bonus: bonus
+  true facts: facts
+  consensus of opinion: consensus
+  absolutely essential: essential
+  revert back: revert
+  reverted back: reverted
+  join together: join
+  joined together: joined
+  repeat again: repeat
+  new innovation: innovation
+  mutual cooperation: cooperation
+  completely eliminate: eliminate
+  completely eliminated: eliminated
+
+# Layer 1: an intensifier is kept before or after these words
+# ("quite a few", "very much", "the very end").
+keep_intensifier_before: [a, an, the, much]
+keep_intensifier_after: [the, this, that, these, those]
+
+# Layer 2: an article is kept before these words ("a few", "the same").
+keep_article_before: [few, little, lot, couple, same, bit, while, other, very]
+
+# Layer 2: an article is kept after these words ("such a mess", "twice a
+# day", "5 dollars a month"). Numerals are handled in code.
+keep_article_after:
+  - half
+  - such
+  - what
+  - many
+  - quite
+  - rather
+  - once
+  - twice
+  - times
+  - dollars
+  - euros
+  - pounds
+  - cents
+  - kronor
+  - percent
+  - miles
+  - kilometres
+  - kilometers
+  - km
+  - kg
+  - mg
+  - ml
+  - grams
+  - litres
+  - liters
+  - hours
+  - minutes
+  - seconds
+  - days
+  - weeks
+  - months
+  - years
+  - tablets
+  - doses
+
+# Layer 2: an article after "of" is kept when one of these words comes
+# before "of" ("most of the votes", "one of the best").
+keep_article_after_of: [all, most, many, much, few, some, several, each, any, both, half, none, one, two, three, part, rest, majority, number, lot, more, less]
+
+# Layer 2: connector "that" is deleted only after one of these verb forms.
+that_verbs:
+  - say
+  - says
+  - said
+  - saying
+  - think
+  - thinks
+  - thought
+  - thinking
+  - believe
+  - believes
+  - believed
+  - believing
+  - know
+  - knows
+  - knew
+  - known
+  - knowing
+  - show
+  - shows
+  - showed
+  - shown
+  - showing
+  - find
+  - finds
+  - found
+  - finding
+  - report
+  - reports
+  - reported
+  - reporting
+  - note
+  - notes
+  - noted
+  - noting
+  - confirm
+  - confirms
+  - confirmed
+  - confirming
+  - ensure
+  - ensures
+  - ensured
+  - ensuring
+  - mean
+  - means
+  - meant
+  - meaning
+  - suggest
+  - suggests
+  - suggested
+  - suggesting
+  - expect
+  - expects
+  - expected
+  - expecting
+  - hope
+  - hopes
+  - hoped
+  - hoping

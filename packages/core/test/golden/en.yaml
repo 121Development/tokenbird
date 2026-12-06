@@ -1,0 +1,271 @@
+- family: seed
+  input: It is important to note that the team basically made a decision to delay the launch due to the fact that the testing had not actually been completed in time.
+  light: The team decided to delay the launch because the testing had not been completed in time.
+  aggressive: Team decided to delay launch because testing had not been completed in time.
+- family: trap
+  input: It is not quite finished.
+  light: It is not quite finished.
+  aggressive: It is not quite finished.
+- family: trap
+  input: A few people objected.
+  light: A few people objected.
+  aggressive: A few people objected.
+- family: trap
+  input: Take it twice a day.
+  light: Take it twice a day.
+  aggressive: Take it twice a day.
+- family: trap
+  input: What kind of car is it?
+  light: What kind of car is it?
+  aggressive: What kind of car is it?
+- family: trap
+  input: It was a just decision.
+  light: It was a just decision.
+  aggressive: It was just decision.
+- family: trap
+  input: The report that failed was mine.
+  light: The report that failed was mine.
+  aggressive: Report that failed was mine.
+- family: trap
+  input: He said that was wrong.
+  light: He said that was wrong.
+  aggressive: He said that was wrong.
+- family: delete:filler
+  input: Basically, it works.
+  light: It works.
+  aggressive: It works.
+- family: delete:filler
+  input: It works, basically.
+  light: It works.
+  aggressive: It works.
+- family: delete:filler
+  input: The fix was literally one line.
+  light: The fix was one line.
+  aggressive: Fix was one line.
+- family: delete:pos
+  input: He just left the room.
+  light: He left the room.
+  aggressive: He left room.
+- family: delete:phrase
+  input: The team, of course, agreed.
+  light: The team agreed.
+  aggressive: Team agreed.
+- family: delete:phrase
+  input: Needless to say, we were really pleased.
+  light: We were pleased.
+  aggressive: We were pleased.
+- family: delete:announcement
+  input: It should be noted that prices rose.
+  light: Prices rose.
+  aggressive: Prices rose.
+- family: delete:announcement
+  input: As mentioned above, the report is late.
+  light: The report is late.
+  aggressive: Report is late.
+- family: delete:announcement
+  input: It is worth noting that, in fact, the plan worked.
+  light: The plan worked.
+  aggressive: Plan worked.
+- family: delete:process
+  input: We are in the process of reviewing the code.
+  light: We are reviewing the code.
+  aggressive: We are reviewing code.
+- family: intensifier
+  input: The results were very good.
+  light: The results were good.
+  aggressive: Results were good.
+- family: intensifier
+  input: The results were very, very good.
+  light: The results were very, very good.
+  aggressive: Results were very, very good.
+- family: intensifier
+  input: I am not very happy.
+  light: I am not very happy.
+  aggressive: I am not very happy.
+- family: intensifier
+  input: Thank you very much.
+  light: Thank you very much.
+  aggressive: Thank you very much.
+- family: intensifier
+  input: Quite a few people were really happy at the very end.
+  light: Quite a few people were happy at the very end.
+  aggressive: Quite a few people were happy at the very end.
+- family: replace:purpose
+  input: In order to win, we must train.
+  light: To win, we must train.
+  aggressive: To win, we must train.
+- family: replace:cause
+  input: The delay was due to the fact that the parts were late.
+  light: The delay was because the parts were late.
+  aggressive: Delay was because parts were late.
+- family: replace:concession
+  input: In spite of the fact that it rained, the match went ahead.
+  light: Although it rained, the match went ahead.
+  aggressive: Although it rained, match went ahead.
+- family: replace:condition
+  input: In the event that the server fails, restart it.
+  light: If the server fails, restart it.
+  aggressive: If server fails, restart it.
+- family: replace:time
+  input: At this point in time we have no plan.
+  light: Now we have no plan.
+  aggressive: Now we have no plan.
+- family: replace:time
+  input: We will ship in the near future.
+  light: We will ship soon.
+  aggressive: We will ship soon.
+- family: replace:time
+  input: Prior to the meeting, read the notes.
+  light: Before the meeting, read the notes.
+  aggressive: Before meeting, read notes.
+- family: replace:time
+  input: We meet on a weekly basis.
+  light: We meet weekly.
+  aggressive: We meet weekly.
+- family: replace:topic
+  input: This note is with regard to the budget.
+  light: This note is about the budget.
+  aggressive: This note is about budget.
+- family: replace:quantity
+  input: A large number of users complained.
+  light: Many users complained.
+  aggressive: Many users complained.
+- family: replace:quantity
+  input: The majority of the votes were counted.
+  light: Most of the votes were counted.
+  aggressive: Most of the votes were counted.
+- family: replace:place
+  input: The office is in the vicinity of the station.
+  light: The office is near the station.
+  aggressive: Office is near station.
+- family: replace:ability
+  input: The tool has the ability to export files.
+  light: The tool can export files.
+  aggressive: Tool can export files.
+- family: replace:ability
+  input: She is able to drive.
+  light: She can drive.
+  aggressive: She can drive.
+- family: replace:need
+  input: The roof is in need of repair.
+  light: The roof needs repair.
+  aggressive: Roof needs repair.
+- family: replace:choice
+  input: Tell me whether or not you agree.
+  light: Tell me whether you agree.
+  aggressive: Tell me whether you agree.
+- family: replace:nominalised
+  input: He makes a decision every week.
+  light: He decides every week.
+  aggressive: He decides every week.
+- family: replace:nominalised
+  input: They were making a decision when I called.
+  light: They were deciding when I called.
+  aggressive: They were deciding when I called.
+- family: replace:nominalised
+  input: We will conduct an analysis of the data.
+  light: We will analyze the data.
+  aggressive: We will analyze data.
+- family: replace:nominalised
+  input: Please take into consideration the cost.
+  light: Please consider the cost.
+  aggressive: Please consider cost.
+- family: replace:word
+  input: We utilized the old servers.
+  light: We used the old servers.
+  aggressive: We used old servers.
+- family: replace:word
+  input: There are approximately 40 people.
+  light: There are about 40 people.
+  aggressive: There are about 40 people.
+- family: replace:doubled
+  input: Each and every member voted.
+  light: Every member voted.
+  aggressive: Every member voted.
+- family: replace:doubled
+  input: First and foremost, check the logs.
+  light: First, check the logs.
+  aggressive: First, check logs.
+- family: replace:redundant
+  input: The end result was positive.
+  light: The result was positive.
+  aggressive: Result was positive.
+- family: replace:redundant
+  input: Advance planning saves time.
+  light: Planning saves time.
+  aggressive: Planning saves time.
+- family: grammar:article
+  input: It costs 5 dollars a month.
+  light: It costs 5 dollars a month.
+  aggressive: It costs 5 dollars a month.
+- family: grammar:article
+  input: Such a mess was made.
+  light: Such a mess was made.
+  aggressive: Such a mess was made.
+- family: grammar:article
+  input: The same people came back.
+  light: The same people came back.
+  aggressive: The same people came back.
+- family: grammar:article
+  input: A lot of work remains.
+  light: A lot of work remains.
+  aggressive: A lot of work remains.
+- family: grammar:article
+  input: The Hague is a city.
+  light: The Hague is a city.
+  aggressive: The Hague is city.
+- family: grammar:that
+  input: We believe that the plan works.
+  light: We believe that the plan works.
+  aggressive: We believe plan works.
+- family: grammar:that
+  input: We expect that a few people will leave.
+  light: We expect that a few people will leave.
+  aggressive: We expect a few people will leave.
+- family: grammar:that
+  input: They found that Paris was nice.
+  light: They found that Paris was nice.
+  aggressive: They found Paris was nice.
+- family: protected
+  input: Install it with `npm install` and visit https://example.com/in-order-to.
+  light: Install it with `npm install` and visit https://example.com/in-order-to.
+  aggressive: Install it with `npm install` and visit https://example.com/in-order-to.
+- family: protected
+  input: |-
+    ```
+    In order to run, basically type make.
+    ```
+    In order to run it, type make.
+  light: |-
+    ```
+    In order to run, basically type make.
+    ```
+    To run it, type make.
+  aggressive: |-
+    ```
+    In order to run, basically type make.
+    ```
+    To run it, type make.
+- family: markdown
+  input: |-
+    # Basically a heading
+
+    - Basically, the first item
+    - The second item is very good
+
+    See [the docs](https://example.com/the-docs) in order to learn more.
+  light: |-
+    # A heading
+
+    - The first item
+    - The second item is good
+
+    See [the docs](https://example.com/the-docs) to learn more.
+  aggressive: |-
+    # Heading
+
+    - First item
+    - Second item is good
+
+    See [docs](https://example.com/the-docs) to learn more.
+
