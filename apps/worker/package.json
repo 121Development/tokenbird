@@ -1,0 +1,31 @@
+{
+  "name": "@tokenbird/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "^1.6.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@mozilla/readability": "^0.6.0",
+    "@tokenbird/core": "workspace:*",
+    "agents": "^0.35.0",
+    "hono": "^4.13.23",
+    "linkedom": "^0.18.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.3",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tokenbird",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "minify": true,
+  "observability": { "enabled": true },
+
+  // The web page and its static files, built by apps/web. The Worker runs
+  // first so it can answer "/" with Markdown and add security headers.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+
+  "ai": { "binding": "AI" },
+  "browser": { "binding": "BROWSER" },
+
+  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "DailyBudget" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyBudget"] }],
+
+  // Per-IP limits, set at the limit for callers with an API key. Anonymous
+  // callers count KEY_MULTIPLIER per request, so with the default of 10 they
+  // get a tenth: 60, 10, 10, 3 and 5 per minute. HOST_LIMITER caps fetches
+  // per target host across all callers.
+  "ratelimits": [
+    { "name": "TEXT_LIMITER", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } },
+    { "name": "FILE_LIMITER", "namespace_id": "1002", "simple": { "limit": 100, "period": 60 } },
+    { "name": "URL_LIMITER", "namespace_id": "1003", "simple": { "limit": 100, "period": 60 } },
+    { "name": "RENDER_LIMITER", "namespace_id": "1004", "simple": { "limit": 30, "period": 60 } },
+    { "name": "JUDGE_LIMITER", "namespace_id": "1005", "simple": { "limit": 50, "period": 60 } },
+    { "name": "HOST_LIMITER", "namespace_id": "1006", "simple": { "limit": 30, "period": 60 } }
+  ],
+
+  // Configuration. Switches: set to "off" to turn an operation off.
+  "vars": {
+    "TEXT_ENABLED": "on",
+    "FILE_ENABLED": "on",
+    "URL_ENABLED": "on",
+    "RENDER_ENABLED": "on",
+    "JUDGE_ENABLED": "on",
+    "FILE_DAILY_BUDGET": "2000",
+    "URL_DAILY_BUDGET": "2000",
+    "RENDER_DAILY_BUDGET": "300",
+    "JUDGE_DAILY_BUDGET": "500",
+    "KEY_MULTIPLIER": "10",
+    "MAX_FILE_BYTES": "10485760",
+    "MAX_WORDS": "100000",
+    "MAX_PAGE_BYTES": "5242880",
+    "CONTACT_EMAIL": ""
+  }
+  // Secrets (wrangler secret put): API_KEYS (comma-separated, optional),
+  // JEV_API_KEY (only when layer 3 is offered).
+}

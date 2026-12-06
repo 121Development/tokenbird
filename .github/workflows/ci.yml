@@ -16,3 +16,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm --filter @tokenbird/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - name: Worker bundle builds and fits the size limit
+        run: pnpm --filter @tokenbird/worker exec wrangler deploy --dry-run --outdir dist
