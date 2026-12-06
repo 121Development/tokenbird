@@ -33,6 +33,7 @@ export function App() {
   const [level, setLevel] = useState<Options["level"]>("light");
   const [bold, setBold] = useState(false);
   const [useJudge, setUseJudge] = useState(false);
+  const [dropRefs, setDropRefs] = useState(false);
   const [judgeAvailable, setJudgeAvailable] = useState(false);
   const [state, setState] = useState<State>({ kind: "empty" });
   const [showChanges, setShowChanges] = useState(false);
@@ -40,7 +41,7 @@ export function App() {
   const [copied, setCopied] = useState(false);
   const [dragging, setDragging] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
-  const ids = { text: useId(), link: useId(), level: useId(), bold: useId(), judge: useId(), drop: useId() };
+  const ids = { text: useId(), link: useId(), level: useId(), bold: useId(), judge: useId(), drop: useId(), refs: useId() };
 
   useEffect(() => {
     health()
@@ -97,7 +98,7 @@ export function App() {
         source = ex.source;
       }
       setState({ kind: "working", step: "Compressing" });
-      const result = await compressText(original, { level, bold: bold ? "markdown" : false, judge: useJudge ? "jev" : "none" });
+      const result = await compressText(original, { level, bold: bold ? "markdown" : false, judge: useJudge ? "jev" : "none", dropReferences: dropRefs });
       if (source) result.source = source;
       setState({ kind: "result", result, original });
     } catch (e) {
@@ -219,6 +220,10 @@ export function App() {
             <input id={ids.bold} type="checkbox" checked={bold} onChange={(e) => setBold(e.target.checked)} />
             <label htmlFor={ids.bold}>Bold first letters</label>
           </div>
+          <div className="row">
+            <input id={ids.refs} type="checkbox" checked={dropRefs} onChange={(e) => setDropRefs(e.target.checked)} />
+            <label htmlFor={ids.refs}>Remove reference list</label>
+          </div>
           {judgeAvailable && (
             <div className="row">
               <input id={ids.judge} type="checkbox" checked={useJudge} onChange={(e) => setUseJudge(e.target.checked)} aria-describedby={`${ids.judge}-note`} />
@@ -250,6 +255,9 @@ export function App() {
               {result.stats.wordsBefore.toLocaleString()} words → {result.stats.wordsAfter.toLocaleString()} words, {percent}% shorter, {result.stats.ms} ms
               {result.source.title ? ` · ${result.source.title}` : ""}
             </p>
+            {result.stats.referencesWords ? (
+              <p className="hint">Includes {result.stats.referencesWords.toLocaleString()} words removed from the reference list.</p>
+            ) : null}
             {result.judgeFailures > 0 && <p className="hint">Some paragraphs were left as they were because the outside service didn't answer.</p>}
             <div className="actions">
               <button type="button" onClick={copy}>

@@ -56,7 +56,8 @@ Send a file as \`multipart/form-data\` with a \`file\` part and an optional \`op
 - \`level\`: \`light\` (default) or \`aggressive\`. Aggressive also deletes articles and connector "that".
 - \`bold\`: \`false\` (default), \`markdown\` or \`html\`. Bolds the first letter of each word.
 - \`judge\`: \`none\` (default) or \`jev\`. Drops redundant sentences using an outside model; only when the service has one configured.
-- \`threshold\`: 0 to 1, default 0.9. How sure the judge must be before a sentence is dropped.
+- \`threshold\`: 0 to 1, default 0.7. How sure the judge must be before a sentence is dropped.
+- \`dropReferences\`: \`true\` or \`false\` (default). Deletes reference sections ("References", "Bibliography") whole and reports the words removed as \`stats.referencesWords\`.
 - \`includeEdits\`: \`true\` or \`false\` (default). Returns every deletion and replacement.
 
 ## Errors

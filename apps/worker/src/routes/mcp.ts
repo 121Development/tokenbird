@@ -11,7 +11,8 @@ const optionShape = {
   level: z.enum(["light", "aggressive"]).default("light").describe('"light": phrase table only. "aggressive": also deletes articles and connector "that".'),
   bold: z.union([z.literal(false), z.enum(["markdown", "html"])]).default(false).describe("Bold the first letter of each word."),
   judge: z.enum(["none", "jev"]).default("none").describe("Drop redundant sentences with an outside model (sends text to Jev)."),
-  threshold: z.number().min(0).max(1).default(0.9).describe("Judge probability at or above which a sentence is dropped."),
+  threshold: z.number().min(0).max(1).default(0.7).describe("Judge probability at or above which a sentence is dropped."),
+  drop_references: z.boolean().default(false).describe('Delete reference sections ("References", "Bibliography", ...) whole.'),
   include_edits: z.boolean().default(false).describe("Include the edit log in structured content."),
 };
 
@@ -20,7 +21,7 @@ const fileShape = {
   content_base64: z.string().min(1).describe("File content, base64-encoded."),
 };
 
-type Opts = { level: "light" | "aggressive"; bold: false | "markdown" | "html"; judge: "none" | "jev"; threshold: number; include_edits: boolean };
+type Opts = { level: "light" | "aggressive"; bold: false | "markdown" | "html"; judge: "none" | "jev"; threshold: number; drop_references: boolean; include_edits: boolean };
 
 function decodeBase64(s: string, max: number): Uint8Array {
   // Size check before decoding: 4 base64 chars per 3 bytes.
@@ -49,7 +50,7 @@ export function buildMcpServer(deps: ServiceDeps): McpServer {
   const runCompress = async (input: Input, o: Opts) => {
     try {
       const r = await logged(deps, "mcp:compress", input, () =>
-        compress(input, { level: o.level, bold: o.bold, judge: o.judge, threshold: o.threshold, includeEdits: o.include_edits, includeOriginal: false }, deps),
+        compress(input, { level: o.level, bold: o.bold, judge: o.judge, threshold: o.threshold, dropReferences: o.drop_references, includeEdits: o.include_edits, includeOriginal: false }, deps),
       );
       const { text, ...rest } = r;
       return { content: [{ type: "text" as const, text }], structuredContent: rest as Record<string, unknown> };

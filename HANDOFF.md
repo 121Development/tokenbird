@@ -43,10 +43,8 @@ Tests: `pnpm test` (core 165, Worker 102, all Node with fakes), `pnpm test:e2e` 
    - `{"url":"http://169.254.169.254/"}` → `blocked_url`.
    - `curl -H 'Accept: text/markdown' $U/`, `$U/llms.txt`, `$U/mcp/server-card`, and an MCP client (for example `npx @modelcontextprotocol/inspector`) against `$U/mcp`.
    - CPU: post ~10,000 words with `level: aggressive, bold: markdown` and read `cpuTime` from `npx wrangler tail tokenbird-staging --format json`. Target is under 1 s.
-4. **Jev (layer 3).** The key is in a file in this folder (`/home/pdo/Projects/tokenbird`, next to the plan; not committed). Two ways in, both implemented in `apps/worker/src/jev.ts`:
-   - **Direct HTTP with the key:** set `JEV_API_URL` (a var) to the decisions endpoint the key belongs to, then `npx wrangler secret put JEV_API_KEY --name tokenbird-staging < <key-file>`. The request body is `{model, state, questions}` and the reply is `{answers: {s1: {type: "noul", noul: 0.93}, ...}}`, as documented by AI/ML API and Cloudflare. Confirm the endpoint and body for your key's provider.
-   - **Workers AI:** Cloudflare lists Jev as `typesafe/jev` on Workers AI (`env.AI.run("typesafe/jev", {state, questions})`, no TypeSafe key). With `JEV_API_KEY` set and no `JEV_API_URL`, the Worker uses this route. The key then only acts as the on switch, so consider renaming that gate if you choose this route.
-   - Then test: `{"text":"...", "judge":"jev"}` and check `judgeFailures` is 0. The question wording is in `packages/core/src/judge/jev.ts`. The plan leaves threshold tuning for later.
+4. **Jev (layer 3).** Done and live. The Worker calls TypeSafe's API (`https://api.typesafe.ai/v1/systemone`, model `jev-latest`) with the `JEV_API_KEY` secret as a Bearer token; `JEV_API_URL` and `JEV_MODEL` vars override the defaults (`apps/worker/src/jev.ts`). The Workers AI route was removed: `typesafe/jev` is not in the account's Workers AI catalog.
+   - On the arXiv paper `2603.16021v2` (about 9,500 words of body text) Jev drops nothing at 0.9, about 30 words at 0.7 and about 380 at 0.5 ("The paper is organized as follows."). The default threshold is 0.7 (lowered from the plan's 0.9); further tuning is still open.
 5. **Before going public** (open questions in PLAN.md): the final privacy notice and terms (`apps/web/privacy.html` and `terms.html` are marked drafts), `CONTACT_EMAIL` in `wrangler.jsonc`, the domain, an account spending limit, whether layer 3 is offered publicly, and CORS.
 
 ## Decisions made along the way (all in the PR descriptions)

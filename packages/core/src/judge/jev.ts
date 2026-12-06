@@ -13,10 +13,11 @@ export interface JevResponse {
   answers: Record<string, { type: string; noul?: number }>;
 }
 
-/** Sends one request to Jev. The Worker supplies this (Workers AI binding or HTTP). */
+/** Sends one request to Jev. The Worker supplies this (HTTP to TypeSafe's API). */
 export type JevTransport = (request: JevRequest) => Promise<JevResponse>;
 
-export const JEV_MODEL = "typesafe/jev";
+/** TypeSafe's alias for the current Jev release. */
+export const JEV_MODEL = "jev-latest";
 
 const QUESTION =
   "Can sentence [N] be removed from the paragraph without losing information the reader needs? " +

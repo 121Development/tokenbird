@@ -28,6 +28,17 @@ describe("POST /api/v1/compress", () => {
     expect(body.original).toBe(INPUT);
   });
 
+  it("drops the reference list only when asked, and counts its words", async () => {
+    const { post } = setup();
+    const text = `${INPUT}\n\n## References\n\n1. Smith. A book. 2020.`;
+    const off = (await (await post("/api/v1/compress", { text })).json()) as Record<string, any>;
+    expect(off.text).toContain("Smith");
+    expect(off.stats.referencesWords).toBeUndefined();
+    const on = (await (await post("/api/v1/compress", { text, dropReferences: true })).json()) as Record<string, any>;
+    expect(on.text).toBe("The team decided to delay the launch.");
+    expect(on.stats.referencesWords).toBe(6);
+  });
+
   it("compresses an uploaded file with options", async () => {
     const { upload } = setup();
     const r = await upload("/api/v1/compress", "notes.md", "# Notes\n\nIn order to win, we basically trained.", { level: "light" });

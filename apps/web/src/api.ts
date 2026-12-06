@@ -18,7 +18,7 @@ export interface Edit {
 export interface CompressResult {
   text: string;
   source: Source;
-  stats: { wordsBefore: number; wordsAfter: number; ratio: number; ms: number };
+  stats: { wordsBefore: number; wordsAfter: number; ratio: number; ms: number; referencesWords?: number };
   judgeFailures: number;
   edits?: Edit[];
 }
@@ -26,6 +26,7 @@ export interface Options {
   level: "light" | "aggressive";
   bold: false | "markdown";
   judge: "none" | "jev";
+  dropReferences: boolean;
 }
 
 export class ApiFailure extends Error {

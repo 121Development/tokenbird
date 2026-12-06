@@ -3,6 +3,7 @@ import { applyGrammar } from "./grammar.js";
 import { NullJudge, type SentenceJudge } from "./judge/index.js";
 import { applyPhraseTable } from "./phrase-table.js";
 import { applyRedundancy } from "./redundancy.js";
+import { findReferenceSections } from "./references.js";
 import { defaultRules } from "./rules/default.js";
 import type { Rules } from "./rules.js";
 import { countWords, render, segment, type Token } from "./segment.js";
@@ -16,7 +17,7 @@ export interface Options {
   bold?: false | BoldFormat;
   /** Default none: layer 3 is skipped. */
   judge?: SentenceJudge;
-  /** Default 0.9. */
+  /** Default 0.7. */
   threshold?: number;
   /** Default: built-in English rules. */
   rules?: Rules;
@@ -24,6 +25,8 @@ export interface Options {
   judgeTimeoutMs?: number;
   /** Layer 3 parallel calls. Default 8. */
   judgeConcurrency?: number;
+  /** Delete reference sections ("References", "Bibliography", ...) whole. Default false. */
+  dropReferences?: boolean;
 }
 
 export interface Edit {
@@ -41,7 +44,14 @@ export interface Result {
   text: string;
   edits: Edit[];
   judgeFailures: number;
-  stats: { wordsBefore: number; wordsAfter: number; ratio: number; ms: number };
+  stats: {
+    wordsBefore: number;
+    wordsAfter: number;
+    ratio: number;
+    ms: number;
+    /** Words removed as reference sections; present only with dropReferences. */
+    referencesWords?: number;
+  };
 }
 
 const MAX_PASSES = 4;
@@ -90,11 +100,30 @@ export async function compress(text: string, options: Options = {}): Promise<Res
   const t0 = now();
   const level = options.level ?? "light";
   const rules = options.rules ?? defaultRules();
-  const threshold = options.threshold ?? 0.9;
+  const threshold = options.threshold ?? 0.7;
   if (!(threshold >= 0 && threshold <= 1)) throw new RangeError("threshold must be between 0 and 1");
 
   const tokens = segment(text);
   runLocalLayers(tokens, level, rules);
+
+  // Before layer 3, so reference lists are never sent to the judge.
+  let referencesWords: number | undefined;
+  if (options.dropReferences) {
+    referencesWords = 0;
+    for (const span of findReferenceSections(text)) {
+      referencesWords += countWords(text.slice(span.start, span.end));
+      // At the end of the text, also drop the blank lines that led into it.
+      let start = span.start;
+      if (span.end === text.length) while (start > 0 && /\s/.test(text[start - 1]!)) start--;
+      for (const t of tokens) {
+        if (t.start >= start && t.end <= span.end && t.text !== "") {
+          t.text = "";
+          t.layer = 1;
+          t.rule = "drop:references";
+        }
+      }
+    }
+  }
 
   let judgeFailures = 0;
   if (options.judge && !(options.judge instanceof NullJudge)) {
@@ -119,6 +148,7 @@ export async function compress(text: string, options: Options = {}): Promise<Res
       wordsAfter,
       ratio: wordsBefore ? Math.round((wordsAfter / wordsBefore) * 100) / 100 : 1,
       ms: Math.round(now() - t0),
+      ...(referencesWords !== undefined ? { referencesWords } : {}),
     },
   };
 }
@@ -128,3 +158,4 @@ export { MockJudge, NullJudge, JevJudge, JEV_MODEL, type JevRequest, type JevRes
 export { compileRules, parseRules, RulesError, type Rules, type RulesSource } from "./rules.js";
 export { defaultRules } from "./rules/default.js";
 export { countWords, segment } from "./segment.js";
+export { findReferenceSections, type Span } from "./references.js";

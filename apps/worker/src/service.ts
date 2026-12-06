@@ -71,7 +71,7 @@ export async function extract(input: Input, deps: ServiceDeps): Promise<{ text: 
 export interface CompressOutput {
   text: string;
   source: Source;
-  stats: { wordsBefore: number; wordsAfter: number; ratio: number; ms: number };
+  stats: { wordsBefore: number; wordsAfter: number; ratio: number; ms: number; referencesWords?: number };
   judgeFailures: number;
   edits?: Array<{ layer: 1 | 2 | 3; rule: string; start: number; end: number; before: string; after: string }>;
   original?: string;
@@ -94,6 +94,7 @@ export async function compress(input: Input, options: CompressOptions, deps: Ser
     threshold: options.threshold,
     judgeTimeoutMs: deps.config.judgeTimeoutMs,
     judgeConcurrency: deps.config.judgeConcurrency,
+    dropReferences: options.dropReferences,
   });
   const out: CompressOutput = {
     text: r.text,

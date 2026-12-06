@@ -12,8 +12,8 @@ describe("layer 3: redundancy pass", () => {
   });
   it("keeps sentences below the threshold, and honours a custom threshold", async () => {
     const text = "The build failed. It failed. Nobody was happy.";
-    expect((await compress(text, { judge: new MockJudge([[0, 0.89, 0]]) })).text).toBe(text);
-    expect((await compress(text, { judge: new MockJudge([[0, 0.89, 0]]), threshold: 0.8 })).text).toBe(
+    expect((await compress(text, { judge: new MockJudge([[0, 0.69, 0]]) })).text).toBe(text);
+    expect((await compress(text, { judge: new MockJudge([[0, 0.69, 0]]), threshold: 0.6 })).text).toBe(
       "The build failed. Nobody was happy.",
     );
   });
@@ -71,7 +71,7 @@ describe("layer 3: redundancy pass", () => {
     const r = await compress("Intro here.\n\nThe build failed. It really failed. Nobody was happy.", { judge });
     expect(r.text).toBe("Intro here.\n\nThe build failed. Nobody was happy.");
     expect(seen).toHaveLength(1);
-    expect(seen[0].model).toBe("typesafe/jev");
+    expect(seen[0].model).toBe("jev-latest");
     expect(Object.keys(seen[0].questions)).toEqual(["s1", "s2", "s3"]);
     expect(seen[0].questions.s2.type).toBe("noul");
     expect(seen[0].state).toContain("Context (the paragraph before):\nIntro here.");

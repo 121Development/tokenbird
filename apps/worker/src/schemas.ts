@@ -11,7 +11,11 @@ export const CompressOptions = z
     level: Level.default("light"),
     bold: Bold.default(false),
     judge: Judge.default("none"),
-    threshold: z.number().min(0).max(1).default(0.9).openapi({ description: "Drop a sentence when the judge's probability is at or above this." }),
+    threshold: z.number().min(0).max(1).default(0.7).openapi({ description: "Drop a sentence when the judge's probability is at or above this." }),
+    dropReferences: z
+      .boolean()
+      .default(false)
+      .openapi({ description: 'Delete reference sections ("References", "Bibliography", ...) whole. The words removed are reported as stats.referencesWords.' }),
     includeEdits: z.boolean().default(false).openapi({ description: "Return the edit log, with offsets in the extracted text." }),
     includeOriginal: z.boolean().default(false).openapi({ description: "Return the extracted text before compression." }),
   })
@@ -29,7 +33,13 @@ export const Source = z
   .openapi("Source");
 
 export const Stats = z
-  .object({ wordsBefore: z.number(), wordsAfter: z.number(), ratio: z.number(), ms: z.number() })
+  .object({
+    wordsBefore: z.number(),
+    wordsAfter: z.number(),
+    ratio: z.number(),
+    ms: z.number(),
+    referencesWords: z.number().optional().openapi({ description: "Words removed as reference sections; only with dropReferences." }),
+  })
   .openapi("Stats");
 
 export const Edit = z
