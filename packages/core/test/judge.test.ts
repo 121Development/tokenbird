@@ -62,11 +62,31 @@ describe("layer 3: redundancy pass", () => {
     const r = await compress(para, { judge: new NullJudge() });
     expect(r.text).toBe(para);
   });
-  it("JevJudge stub fails safely", async () => {
-    expect(() => new JevJudge("")).toThrow();
-    const r = await compress(para, { judge: new JevJudge("key") });
+  it("JevJudge sends one noul question per sentence and reads the probabilities", async () => {
+    const seen: any[] = [];
+    const judge = new JevJudge(async (req) => {
+      seen.push(req);
+      return { answers: { s1: { type: "noul", noul: 0.1 }, s2: { type: "noul", noul: 0.97 }, s3: { type: "noul", noul: 0.2 } } };
+    });
+    const r = await compress("Intro here.\n\nThe build failed. It really failed. Nobody was happy.", { judge });
+    expect(r.text).toBe("Intro here.\n\nThe build failed. Nobody was happy.");
+    expect(seen).toHaveLength(1);
+    expect(seen[0].model).toBe("typesafe/jev");
+    expect(Object.keys(seen[0].questions)).toEqual(["s1", "s2", "s3"]);
+    expect(seen[0].questions.s2.type).toBe("noul");
+    expect(seen[0].state).toContain("Context (the paragraph before):\nIntro here.");
+    expect(seen[0].state).toContain("[2] It failed."); // layer 1 ran first
+  });
+  it("JevJudge failures keep the text", async () => {
+    expect(() => new JevJudge(undefined as never)).toThrow();
+    const missing = new JevJudge(async () => ({ answers: { s1: { type: "noul", noul: 0.1 } } }));
+    const r = await compress(para, { judge: missing });
     expect(r.text).toBe(para);
     expect(r.judgeFailures).toBe(1);
+    const down = new JevJudge(async () => {
+      throw new Error("503");
+    });
+    expect((await compress(para, { judge: down })).judgeFailures).toBe(1);
   });
   it("limits parallel calls", async () => {
     let active = 0;

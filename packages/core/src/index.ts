@@ -124,7 +124,7 @@ export async function compress(text: string, options: Options = {}): Promise<Res
 }
 
 export { bold, unbold, type BoldFormat } from "./bold.js";
-export { MockJudge, NullJudge, JevJudge, type SentenceJudge } from "./judge/index.js";
+export { MockJudge, NullJudge, JevJudge, JEV_MODEL, type JevRequest, type JevResponse, type JevTransport, type SentenceJudge } from "./judge/index.js";
 export { compileRules, parseRules, RulesError, type Rules, type RulesSource } from "./rules.js";
 export { defaultRules } from "./rules/default.js";
 export { countWords, segment } from "./segment.js";

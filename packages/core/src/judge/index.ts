@@ -28,4 +28,4 @@ export class MockJudge implements SentenceJudge {
   }
 }
 
-export { JevJudge } from "./jev.js";
+export { JevJudge, JEV_MODEL, type JevRequest, type JevResponse, type JevTransport } from "./jev.js";

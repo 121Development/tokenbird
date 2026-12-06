@@ -1,4 +1,5 @@
-import { JevJudge, type SentenceJudge } from "@tokenbird/core";
+import type { SentenceJudge } from "@tokenbird/core";
+import { judgeFromEnv } from "./jev.js";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { authenticate } from "./auth.js";
@@ -88,7 +89,7 @@ export function createApp(over: Overrides = {}) {
         render: over.render === null ? undefined : (over.render ?? (env.BROWSER ? browserRenderer(env.BROWSER, userAgent) : undefined)),
         userAgent,
       },
-      judge: over.judge ?? (() => (env.JEV_API_KEY ? new JevJudge(env.JEV_API_KEY) : undefined)),
+      judge: over.judge ?? (() => judgeFromEnv(env)),
       log: over.log ?? ((e) => console.log(JSON.stringify(e))),
     };
   };
